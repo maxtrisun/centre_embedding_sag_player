@@ -4,16 +4,30 @@ Play and check exported **Player-1 certificates** for the centre-embedding
 square-achievement game (SAG): interactive human vs certificate, and batch
 auto-play.
 
-This repository is **stage 1** of a staged open-source release:
+This repository is a staged open-source release:
 
-1. **Now** — playable certificates + interactive / auto-play tools (this repo)
-2. **Next** — paper
-3. **Later** — engine / prover / export source and the rest of the code
+1. **Now** — playable certificates + interactive / auto-play tools, and the paper
+2. **Later** — engine / prover / export source and the rest of the code
 
 You do **not** need to re-prove anything to try the player: finite DAGs
 (`6 ≤ n < 18`) and the merge certificate (`n ≥ 18`) are shipped under
 `artifacts/`. **C++ engine source is not included in this stage** — play
 uses a prebuilt Python extension `d11py`.
+
+---
+
+## Paper
+
+**The First Player Wins the Square Achievement Game for All \(n \geq 5\):
+A Constructive Resolution** (Ziwu Sun, Jiaheng Li)
+
+PDF: [`paper/paper.pdf`](paper/paper.pdf)
+
+The paper proves that the first player wins Erickson’s square-achievement game
+\(G(n,n)\) for every \(n \geq 5\), with explicit forced-win certificates. For
+\(n \geq 18\), a centre-embedding theorem lifts a single merge certificate on the
+centre-restricted game to a strategy confined to a fixed \(6\times 6\) block —
+the certificates shipped in this repo.
 
 ---
 
@@ -48,6 +62,7 @@ cd scripts
 
 | Path | Role |
 |------|------|
+| `paper/paper.pdf` | Paper (constructive P1 win for all `n ≥ 5`) |
 | `scripts/d11_interact.sh` | Human vs certificate (ASCII board) |
 | `scripts/d11_play.sh` | Single game / list certificates / custom P2 |
 | `scripts/run_auto_play.sh` | Batch auto-play over shipped boards |
@@ -231,9 +246,10 @@ More detail: [`doc/play.md`](doc/play.md), [`artifacts/VERIFY.md`](artifacts/VER
 ## Repository layout
 
 ```text
-centre_embedding_sag_player/   # open-source repo root (stage 1)
+centre_embedding_sag_player/   # open-source repo root
   README.md
   requirements.txt
+  paper/                       # paper PDF
   artifacts/                   # shipped certificates
   build/                       # prebuilt d11py*.so only
   doc/                         # play + Σ notes
@@ -247,8 +263,7 @@ centre_embedding_sag_player/   # open-source repo root (stage 1)
 
 | Stage | Contents |
 |-------|----------|
-| **1 (this repo)** | Interactive + auto-play, certificates, prebuilt `d11py` |
-| **2** | Paper |
+| **1–2 (this repo)** | Interactive + auto-play, certificates, prebuilt `d11py`, paper |
 | **3** | Engine / export / search source and remaining code |
 
 Issues and discussion welcome once the remote is public; please keep play
